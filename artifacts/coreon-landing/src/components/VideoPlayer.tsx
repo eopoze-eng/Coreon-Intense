@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 
 interface VideoPlayerProps {
   youtubeId: string;
@@ -6,60 +6,42 @@ interface VideoPlayerProps {
   title?: string;
 }
 
-export default function VideoPlayer({ youtubeId, muted = true, title }: VideoPlayerProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
-  const [hasStarted, setHasStarted] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsVisible(entry.isIntersecting);
-        if (entry.isIntersecting && !hasStarted) {
-          setHasStarted(true);
-        }
-      },
-      { threshold: 0.4 }
-    );
-    if (containerRef.current) observer.observe(containerRef.current);
-    return () => observer.disconnect();
-  }, [hasStarted]);
+export default function VideoPlayer({ youtubeId, muted = false, title }: VideoPlayerProps) {
+  const [playing, setPlaying] = useState(false);
 
   const mutedParam = muted ? 1 : 0;
   const thumbnailUrl = `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`;
-
-  const activeSrc = `https://www.youtube.com/embed/${youtubeId}?autoplay=1&mute=${mutedParam}&playsinline=1&rel=0&controls=1&modestbranding=1&loop=1&playlist=${youtubeId}`;
-  const pausedSrc = `https://www.youtube.com/embed/${youtubeId}?autoplay=0&mute=${mutedParam}&playsinline=1&rel=0&controls=0&modestbranding=1`;
+  const src = `https://www.youtube.com/embed/${youtubeId}?autoplay=1&mute=${mutedParam}&playsinline=1&rel=0&controls=1&modestbranding=1`;
 
   return (
-    <div ref={containerRef} className="relative w-full rounded-xl overflow-hidden" style={{ aspectRatio: "9/16" }}>
-      {!hasStarted ? (
-        <div
-          className="relative w-full h-full cursor-pointer bg-black"
-          onClick={() => setHasStarted(true)}
-        >
+    <div className="relative w-full rounded-xl overflow-hidden bg-black" style={{ aspectRatio: "9/16" }}>
+      {!playing ? (
+        <div className="relative w-full h-full cursor-pointer" onClick={() => setPlaying(true)}>
           <img
             src={thumbnailUrl}
-            alt={title || "Video"}
+            alt={title || "Vídeo"}
             className="w-full h-full object-cover"
-            style={{ filter: "brightness(0.65)" }}
+            style={{ filter: "brightness(0.6)" }}
           />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-16 h-16 bg-white bg-opacity-90 rounded-full flex items-center justify-center shadow-xl">
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
+            <div className="w-16 h-16 bg-white bg-opacity-95 rounded-full flex items-center justify-center shadow-2xl">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="#dc2626">
-                <polygon points="5,3 19,12 5,21" />
+                <polygon points="6,3 20,12 6,21" />
               </svg>
             </div>
+            {title && (
+              <span className="text-white text-xs font-semibold text-center px-4 opacity-90">{title}</span>
+            )}
           </div>
         </div>
       ) : (
         <iframe
-          src={isVisible ? activeSrc : pausedSrc}
+          src={src}
           className="w-full h-full"
           style={{ border: "none" }}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
-          title={title || "Video"}
+          title={title || "Vídeo"}
         />
       )}
     </div>
