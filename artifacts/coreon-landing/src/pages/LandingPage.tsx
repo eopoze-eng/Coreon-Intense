@@ -5,32 +5,44 @@ import AutoVideoPlayer from "@/components/AutoVideoPlayer";
 import LocalVideoPlayer from "@/components/LocalVideoPlayer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 
-function CTAButton({ label = "COMPRAR COM 50% DE DESCONTO", id }: { label?: string; id?: string }) {
+const BUY_LINK = "https://api.whatsapp.com/send?phone=5562981394730&text=Ol%C3%A1%21%20Quero%20comprar%20o%20Coreon%20Intense%21";
+
+function RedCTA({ label = "COMPRAR COM 50% DE DESCONTO" }: { label?: string }) {
   return (
-    <a
-      href="https://pay.hotmart.com/seu-link"
-      id={id}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="cta-pulse flex items-center justify-between w-full max-w-sm mx-auto text-white font-extrabold text-base py-4 px-6 text-center transition-all shadow-2xl"
-      style={{
-        background: "#9b0000",
-        borderRadius: 999,
-        border: "3px solid #6b0000",
-        letterSpacing: "0.02em",
-      }}
-    >
+    <a href={BUY_LINK} target="_blank" rel="noopener noreferrer" className="cta-pulse flex items-center justify-between w-full text-white font-extrabold text-base py-4 px-6 rounded-full transition-all shadow-lg"
+      style={{ background: "linear-gradient(135deg, #dc2626 0%, #b91c1c 100%)", fontSize: 15 }}>
       <span className="flex-1 text-center">{label}</span>
-      <span className="ml-2 text-lg">→</span>
+      <span className="ml-2 text-xl font-bold">→</span>
     </a>
   );
 }
 
-function StarRating({ count = 5 }: { count?: number }) {
+function DarkCTA({ label = "COMPRE HOJE COM DESCONTO DE 50%" }: { label?: string }) {
+  return (
+    <a href={BUY_LINK} target="_blank" rel="noopener noreferrer"
+      className="flex items-center justify-between w-full text-white font-extrabold text-base py-4 px-6 rounded-full shadow-lg transition-all hover:opacity-90"
+      style={{ background: "#0f172a", fontSize: 15 }}>
+      <span className="flex-1 text-center">{label}</span>
+      <span className="ml-2 text-xl">→</span>
+    </a>
+  );
+}
+
+function GreenCTA({ label }: { label: string }) {
+  return (
+    <a href={BUY_LINK} target="_blank" rel="noopener noreferrer"
+      className="flex items-center justify-center w-full text-white font-extrabold text-sm py-3.5 px-4 rounded-xl shadow-md transition-all hover:opacity-90"
+      style={{ background: "#16a34a" }}>
+      {label}
+    </a>
+  );
+}
+
+function Stars({ count = 5 }: { count?: number }) {
   return (
     <div className="flex gap-0.5">
       {Array.from({ length: count }).map((_, i) => (
-        <svg key={i} width="20" height="20" viewBox="0 0 24 24" fill="#f59e0b">
+        <svg key={i} width="18" height="18" viewBox="0 0 24 24" fill="#f59e0b">
           <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" />
         </svg>
       ))}
@@ -38,98 +50,47 @@ function StarRating({ count = 5 }: { count?: number }) {
   );
 }
 
-function CheckItem({ text, red }: { text: string; red?: boolean }) {
+function RedCheck({ text }: { text: string }) {
   return (
     <div className="flex items-start gap-3">
-      {red ? (
-        <span className="flex-shrink-0 w-6 h-6 bg-red-600 rounded-full flex items-center justify-center mt-0.5">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
-            <polyline points="20 6 9 17 4 12" />
-          </svg>
-        </span>
-      ) : (
-        <span className="text-red-600 font-bold text-lg mt-0.5 flex-shrink-0">✓</span>
-      )}
-      <span className="text-gray-800 font-medium text-base">{text}</span>
+      <span className="flex-shrink-0 w-6 h-6 rounded-full bg-red-600 flex items-center justify-center mt-0.5">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+      </span>
+      <span className="text-gray-700 text-sm leading-relaxed">{text}</span>
     </div>
   );
 }
-
-function TrustBadge({ icon, text }: { icon: string; text: string }) {
-  return (
-    <div className="flex flex-col items-center gap-1 text-center">
-      <span className="text-3xl">{icon}</span>
-      <span className="text-xs font-semibold text-gray-700 leading-tight max-w-[80px]">{text}</span>
-    </div>
-  );
-}
-
-function SectionTitle({ children }: { children: React.ReactNode }) {
-  return (
-    <h2 className="text-2xl font-extrabold text-center text-gray-900 mb-6 leading-tight">
-      {children}
-    </h2>
-  );
-}
-
-const faqData = [
-  {
-    q: "O que é o Feromônio Magnético?",
-    a: "Feromônio Magnético é nossa mistura exclusiva de feromônios, desenvolvida por especialistas com mais de 20 anos de pesquisa em ciência de feromônios. Esse mix foi projetado para tornar qualquer homem um gatilho na líbido de qualquer mulher.",
-  },
-  {
-    q: "Qual é a ciência por trás dos feromônios em humanos?",
-    a: "Feromônios são mensageiros químicos secretados por organismos para provocar comportamentos específicos em membros da mesma espécie. Nos humanos, esses produtos químicos são detectados pela cavidade nasal. Ao incorporar feromônios em nossa essência, estamos potencializando a atração e a receptividade do desejo sexual.",
-  },
-  {
-    q: "É seguro para uso diário?",
-    a: "Absolutamente! Nossos corpos produzem feromônios naturalmente e nossas essências simplesmente amplificam sua produção natural. Coreon Intense foi feito com ingredientes de alta qualidade, portanto, é seguro para uso diário.",
-  },
-  {
-    q: "Existem efeitos colaterais no uso de colônias com infusão de feromônios?",
-    a: "Não! Coreon Intense é formulado para ser seguro para todos os usuários.",
-  },
-  {
-    q: "E se eu não gostar? Possui alguma garantia?",
-    a: "Estamos tão confiantes que nossa perfume ajudará a aumentar sua confiança e atração que estamos lhe dando 30 dias para testá-lo. Se não corresponder às suas expectativas, envie-o de volta para receber seu reembolso. É assim que trabalhamos!",
-  },
-  {
-    q: "Como posso usá-los de forma eficaz?",
-    a: "Para obter os melhores resultados, aplique nossa colônia nos pontos de pulsação, como pulsos, pescoço e atrás das orelhas. O calor dessas áreas ajuda a amplificar a fragrância e os feromônios, permitindo que você exale um fascínio irresistível.",
-  },
-  {
-    q: "Quanto tempo dura na pele o cheiro do COREON?",
-    a: "Uma aplicação nos pontos de pulso dura cerca de 6 a 12 horas, dependendo de fatores como tipo de pele, atividades e condições ambientais.",
-  },
-  {
-    q: "O que torna o COREON Intense diferente de outros perfumes de feromônio?",
-    a: "COREON Intense se destaca devido à sua meticulosa elaboração por especialistas com mais de duas décadas de pesquisa em feromônios. É uma mistura especial projetada para amplificar o fascínio e cheirar irresistivelmente ao sexo oposto.",
-  },
-  {
-    q: "Características do perfume INTENSE?",
-    a: "O perfume apresenta os aromas genuínos do couro e âmbar, refrescante e picante. Combina toques de tangerina e hortelã com canela e rosas. O aroma quente e sedutor fecha com notas amadeiradas e patchouli. Pirâmide: Topo: Pomelo, Menta e Mandarina. Corpo: Rosa, Canela e Condimentos. Fundo: Couro, Madeira Branca, Âmbar e Patchouli. Fixação: Longa (6-12h).",
-  },
-];
 
 function FaqItem({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="border-b border-gray-200">
-      <button
-        className="w-full flex items-center justify-between py-4 text-left font-semibold text-gray-900 text-sm"
-        onClick={() => setOpen((v) => !v)}
-      >
-        <span className="pr-2">{q}</span>
-        <span className="flex-shrink-0 ml-2 text-red-600 text-lg font-bold">
+    <div className="border-b border-gray-600">
+      <button onClick={() => setOpen((v) => !v)}
+        className="w-full flex items-center justify-between py-4 text-left text-white text-sm font-medium">
+        <span className="pr-3">{q}</span>
+        <span className="flex-shrink-0 w-7 h-7 rounded-full border border-gray-500 flex items-center justify-center text-gray-300 text-lg">
           {open ? "−" : "+"}
         </span>
       </button>
-      {open && (
-        <p className="text-gray-600 text-sm pb-4 leading-relaxed">{a}</p>
-      )}
+      {open && <p className="text-gray-300 text-sm pb-4 leading-relaxed">{a}</p>}
     </div>
   );
 }
+
+const faqItems = [
+  { q: "O que é o Feromônio Magnético?", a: "Feromônio Magnético é nossa mistura exclusiva de feromônios, desenvolvida por especialistas com mais de 20 anos de pesquisa. Esse mix foi projetado para tornar qualquer homem um gatilho na líbido de qualquer mulher." },
+  { q: "Qual é a ciência por trás dos feromônios em humanos?", a: "Feromônios são mensageiros químicos secretados por organismos para provocar comportamentos específicos. Nos humanos, são detectados pela cavidade nasal e potencializam a atração e receptividade do desejo sexual." },
+  { q: "É seguro para uso diário?", a: "Absolutamente! Nossos corpos produzem feromônios naturalmente e nossas essências simplesmente amplificam essa produção. Coreon Intense foi feito com ingredientes de alta qualidade, sendo seguro para uso diário." },
+  { q: "Existem efeitos colaterais no uso de colônias com infusão de feromônios?", a: "Não! Coreon Intense é formulado para ser seguro para todos os usuários." },
+  { q: "E se eu não gostar? Possui alguma garantia?", a: "Estamos tão confiantes que nosso perfume ajudará a aumentar sua confiança e atração que damos 30 dias para testá-lo. Se não corresponder às suas expectativas, devolva e receba seu reembolso." },
+  { q: "Como posso usá-los de forma eficaz?", a: "Aplique nos pontos de pulsação: pulsos, pescoço e atrás das orelhas. O calor dessas áreas amplifica a fragrância e os feromônios." },
+  { q: "Quanto tempo dura na pele o cheiro do COREON?", a: "Uma aplicação nos pontos de pulso dura cerca de 6 a 12 horas, dependendo do tipo de pele, atividades e condições ambientais." },
+  { q: "O que torna o COREON Intense™ diferente de outros perfumes de feromônio?", a: "COREON Intense se destaca pela elaboração por especialistas com mais de duas décadas de pesquisa em feromônios. É uma mistura especial para amplificar o fascínio ao sexo oposto." },
+  { q: "Características do perfume INTENSE?", a: "Aromas de couro e âmbar como assinatura. Combina tangerina e hortelã com canela e rosas. Fecha com notas amadeiradas e patchouli. Pirâmide: Topo: Pomelo, Menta, Mandarina. Corpo: Rosa, Canela. Fundo: Couro, Madeira, Âmbar, Patchouli. Fixação: 6-12h." },
+  { q: "Qual cheiro do Perfume Coreon Intense?", a: "Família Olfativa Amadeirada e Aromática. Notas de Topo: Toranja, Hortelã e Tangerina. Notas de Coração: Rosa, Canela e Especiarias. Notas de Fundo: Couro, Madeiras, Âmbar e Patchouli indiano. Intensidade: Alta. Ocasião: Sofisticada." },
+];
 
 export default function LandingPage() {
   const carouselVideos = [
@@ -139,210 +100,187 @@ export default function LandingPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-white" style={{ fontFamily: "'Inter', sans-serif" }}>
+    <div className="min-h-screen bg-white" style={{ fontFamily: "'Inter','Segoe UI',sans-serif" }}>
 
-      {/* COUNTDOWN BAR */}
+      {/* ── COUNTDOWN ── */}
       <CountdownTimer />
 
-      {/* TOP TRUST BADGES */}
-      <div className="flex justify-center gap-8 py-3 bg-white border-b border-gray-100">
-        <div className="flex items-center gap-1.5">
-          <span className="text-lg">🚚</span>
-          <span className="text-xs font-bold text-gray-700">PAGUE NA ENTREGA</span>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <span className="text-lg">🎁</span>
-          <span className="text-xs font-bold text-gray-700">FRETE GRÁTIS</span>
+      {/* ── DELIVERY CARDS ── */}
+      <div className="bg-gray-50 px-4 py-4">
+        <div className="max-w-md mx-auto grid grid-cols-2 gap-3">
+          {[
+            { icon: "🚚", line1: "PAGUE NA", line2: "ENTREGA!" },
+            { icon: "📦", line1: "FRETE", line2: "GRÁTIS!" },
+          ].map((b) => (
+            <div key={b.line1} className="bg-white rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center justify-center py-4 px-2 gap-1">
+              <span className="text-3xl mb-1">{b.icon}</span>
+              <span className="text-xs font-extrabold text-gray-800 tracking-wide leading-tight text-center">{b.line1}</span>
+              <span className="text-xs font-extrabold text-gray-800 tracking-wide leading-tight text-center">{b.line2}</span>
+            </div>
+          ))}
         </div>
       </div>
 
       {/* ── HERO ── */}
-      <section className="bg-white px-4 pt-6 pb-6 max-w-lg mx-auto">
+      <section className="bg-white px-4 pt-5 pb-0 max-w-md mx-auto">
         <div className="flex items-center gap-2 mb-3">
-          <StarRating />
-          <span className="text-sm font-semibold text-gray-600">Mais de 147.000+ clientes satisfeitos</span>
+          <Stars />
+          <span className="text-xs font-semibold text-gray-600">Mais de 147.000+ clientes satisfeitos</span>
         </div>
-
-        <h1 className="text-2xl font-extrabold text-gray-900 leading-tight mb-2">
-          Acenda o FOGO e desejo delas com duas borrifadas do único perfume que possui o feromônio{" "}
-          <span className="text-red-600">"Você fica irresistível"</span>
+        <h1 className="text-2xl font-extrabold text-gray-900 leading-snug mb-4">
+          Acenda o <span className="text-red-600">FOGO</span> e desejo delas com duas borrifadas do único perfume que possui o feromônio{" "}
+          <em className="not-italic">"Você fica irresistível"</em>
         </h1>
+      </section>
 
-        <p className="text-lg font-bold text-gray-700 mb-3">Coreon Mil Intense Pheromones</p>
+      {/* ── PRODUCT IMAGE ── */}
+      <div className="max-w-md mx-auto px-4 pb-0">
+        <img src="/product-bottle.png" alt="Coreon Mil Intense"
+          className="w-full rounded-2xl shadow-xl" style={{ display: "block" }} />
+      </div>
 
-        <div className="bg-red-600 text-white font-bold text-center py-2 px-4 rounded mb-4 text-sm tracking-wide">
+      {/* ── AROMA BADGE + BENEFITS + CTA ── */}
+      <section className="bg-white px-4 pt-4 pb-6 max-w-md mx-auto">
+        <div className="bg-red-600 text-white font-bold text-center py-2 px-4 rounded-lg mb-4 text-sm tracking-wide">
           - AROMA APROVADO POR MAIS DE 16 MIL MULHERES -
         </div>
-
-        <div className="flex flex-col gap-2.5 mb-6">
-          <CheckItem text="6 a 12h de fixação" />
-          <CheckItem text="Feromônios para seduzir o sexo oposto" />
-          <CheckItem text="Simples e fácil de usar" />
-          <CheckItem text="Aumente seu poder de atração e sua confiança" />
+        <div className="flex flex-col gap-3 mb-5">
+          <RedCheck text="6 a 12h de fixação" />
+          <RedCheck text="Feromônios para seduzir o sexo oposto" />
+          <RedCheck text="Simples e fácil de usar" />
+          <RedCheck text="Aumente seu poder de atração e sua confiança" />
         </div>
+        <RedCTA />
 
-        <CTAButton id="hero-cta" />
-
-        <div className="flex justify-center gap-8 mt-5">
-          <TrustBadge icon="🛡️" text="30 Dias de Garantia" />
-          <TrustBadge icon="🚚" text="Frete Grátis Brasil" />
-          <TrustBadge icon="🔬" text="Apoiado pela ANVISA" />
-        </div>
-      </section>
-
-      {/* PRODUCT IMAGE */}
-      <section className="bg-gray-50 py-4 px-4">
-        <div className="max-w-lg mx-auto">
-          <img
-            src="/product-bottle.png"
-            alt="Coreon Mil Intense Pheromones"
-            className="w-full max-w-xs mx-auto block rounded-2xl shadow-lg"
-          />
+        {/* Trust badges in cards */}
+        <div className="grid grid-cols-3 gap-2 mt-4">
+          {[
+            { icon: "🛡️", text: "30 Dias de Satisfação Garantida" },
+            { icon: "🚚", text: "Frete Grátis para Todo o Brasil" },
+            { icon: "🔬", text: "Apoiado Cientificamente e Testado pela ANVISA" },
+          ].map((b) => (
+            <div key={b.text} className="bg-white border border-gray-100 rounded-xl shadow-sm flex flex-col items-center text-center p-2 gap-1">
+              <span className="text-2xl">{b.icon}</span>
+              <span className="text-[10px] font-semibold text-gray-600 leading-tight">{b.text}</span>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* VISTO EM */}
+      {/* ── VISTO EM ── */}
       <section className="bg-white py-6 px-4 border-t border-b border-gray-100">
-        <div className="max-w-lg mx-auto">
-          <p className="text-center text-gray-500 font-semibold text-sm tracking-widest uppercase mb-4">VISTO EM</p>
+        <div className="max-w-md mx-auto">
+          <p className="text-center text-gray-500 text-xs font-bold tracking-widest uppercase mb-4">VISTO EM:</p>
           <div className="grid grid-cols-2 gap-4 items-center justify-items-center">
-            <img src="/logo-terra.png" alt="Terra" className="h-8 object-contain" />
-            <img src="/logo-folha.png" alt="Folha de S.Paulo" className="h-8 object-contain" />
-            <img src="/logo-metropoles.png" alt="Metrópoles" className="h-8 object-contain" />
-            <img src="/logo-sbt.png" alt="SBT News" className="h-8 object-contain" />
+            <img src="/logo-terra.png" alt="Terra" className="h-7 object-contain" />
+            <img src="/logo-folha.png" alt="Folha de S.Paulo" className="h-7 object-contain" />
+            <img src="/logo-metropoles.png" alt="Metrópoles" className="h-7 object-contain" />
+            <img src="/logo-sbt.png" alt="SBT News" className="h-7 object-contain" />
           </div>
         </div>
       </section>
 
-      {/* VIDEO CAROUSEL */}
+      {/* ── COMO FUNCIONAM ── */}
       <section className="bg-white py-8 px-4">
-        <div className="max-w-lg mx-auto">
-          <SectionTitle>COMO FUNCIONAM NOSSOS FEROMÔNIOS?</SectionTitle>
+        <div className="max-w-md mx-auto">
+          <h2 className="text-xl font-extrabold text-center text-gray-900 mb-6">COMO FUNCIONAM NOSSOS FEROMÔNIOS?</h2>
           <VideoCarousel videos={carouselVideos} />
         </div>
       </section>
 
-      {/* SEDUÇÃO EM 3 ETAPAS VIDEO */}
-      <section className="bg-gray-50 py-8 px-4">
-        <div className="max-w-lg mx-auto">
-          <h2 className="text-2xl font-extrabold text-gray-900 mb-4">SEDUÇÃO EM 3 ETAPAS</h2>
+      {/* ── SEDUÇÃO EM 3 ETAPAS VIDEO ── */}
+      <section className="bg-gray-50 py-6 px-4">
+        <div className="max-w-md mx-auto">
+          <h2 className="text-lg font-extrabold text-gray-900 mb-4">SEDUÇÃO EM 3 ETAPAS</h2>
           <div className="flex justify-center">
-            <div style={{ width: "min(300px, 82vw)" }}>
+            <div className="w-full" style={{ maxWidth: 340 }}>
               <AutoVideoPlayer youtubeId="dWsU_7iYNUg" muted={false} title="Sedução em 3 etapas" />
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* LOCAL VIDEO */}
-      <section className="bg-white py-8 px-4">
-        <div className="max-w-lg mx-auto flex justify-center">
-          <div style={{ width: "min(300px, 82vw)" }}>
-            <LocalVideoPlayer src="/video-sedução.mp4" className="w-full rounded-xl shadow-lg" />
-          </div>
-        </div>
-      </section>
-
-      {/* 3 ETAPAS CIÊNCIA */}
-      <section className="bg-white py-6 px-6">
-        <div className="max-w-lg mx-auto space-y-6">
-          <div className="flex items-start gap-4">
-            <div className="text-4xl flex-shrink-0">👃</div>
-            <div>
-              <h3 className="text-xl font-extrabold text-red-600 mb-1">1. Sentir o cheiro:</h3>
-              <p className="text-gray-700 text-sm leading-relaxed">
-                Quando uma mulher sente o cheiro do <strong>COREON INTENSE</strong>, receptores especializados na cavidade nasal detectam as moléculas de feromônio presentes no perfume.
-              </p>
-            </div>
-          </div>
-          <div className="flex items-start gap-4">
-            <div className="text-4xl flex-shrink-0">🧠</div>
-            <div>
-              <h3 className="text-xl font-extrabold text-red-600 mb-1">2. Sinal no cérebro:</h3>
-              <p className="text-gray-700 text-sm leading-relaxed">
-                Essas moléculas disparam um sinal para o sistema límbico do cérebro, responsável pelas emoções e comportamentos.
-              </p>
-            </div>
-          </div>
-          <div className="flex items-start gap-4">
-            <div className="text-4xl flex-shrink-0">❤️</div>
-            <div>
-              <h3 className="text-xl font-extrabold text-red-600 mb-1">3. Efeito Sedução:</h3>
-              <p className="text-gray-700 text-sm leading-relaxed">
-                O sistema límbico ativa instintos primitivos de sedução e excitação, levando ao aumento da libido e desejo por encontros íntimos.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA após 3 etapas */}
-      <section className="bg-white py-6 px-4">
-        <div className="max-w-lg mx-auto">
-          <CTAButton label="COMPRE HOJE COM DESCONTO DE 50%" />
-          <div className="flex justify-center gap-6 mt-4">
-            <div className="flex items-center gap-1"><span>🛡️</span><span className="text-xs font-bold text-gray-600">30 Dias de Garantia</span></div>
-            <div className="flex items-center gap-1"><span>🚚</span><span className="text-xs font-bold text-gray-600">Pague na Entrega</span></div>
-          </div>
-        </div>
-      </section>
-
-      {/* PUROPHEROMÔNIO SECTION */}
-      <section className="bg-gray-50 py-8 px-4 border-t border-gray-100">
-        <div className="max-w-lg mx-auto">
-          <h2 className="text-xl font-extrabold text-center text-gray-900 mb-1">
-            PERFUME COM INFUSÃO DE <span className="text-red-600">PuroPheromonio™</span>
-          </h2>
-          <p className="text-center font-bold text-gray-800 text-base mb-1">O mais poderoso perfume que você vai ter!</p>
-          <p className="text-center text-red-600 font-semibold text-sm mb-4">MAIS ACESSÍVEL DO QUE AS GRANDES MARCAS</p>
-          <p className="text-center text-gray-700 text-sm mb-5">
-            Evite gastar muito por um perfume que não te entrega <strong>NADA!</strong>
-          </p>
-          <div className="bg-white rounded-2xl shadow p-5 flex flex-col gap-3">
+          {/* Science steps */}
+          <div className="mt-6 flex flex-col gap-5">
             {[
-              "Aprovado e testado pela ANVISA",
-              "Livre de Parabenos",
-              "Fórmula Patenteada",
-            ].map((item) => (
-              <div key={item} className="flex items-center gap-3">
-                <span className="flex-shrink-0 w-6 h-6 bg-red-600 rounded-full flex items-center justify-center">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
-                </span>
-                <span className="font-semibold text-gray-800 text-sm">{item}</span>
+              { num: "1", icon: "❤️", color: "#fca5a5", title: "Sentir o cheiro:", text: "Quando uma mulher sente o cheiro do COREON INTENSE, receptores especializados na cavidade nasal podem detectar as moléculas de feromônio presentes no perfume." },
+              { num: "2", icon: "💡", color: "#fca5a5", title: "Sinal no cérebro:", text: "Essas moléculas de feromônio detectadas podem então disparar um sinal para o sistema límbico do cérebro, que é responsável pelas emoções e comportamentos." },
+              { num: "3", icon: "❤️", color: "#fca5a5", title: "Efeito Sedução:", text: "O sistema límbico do cérebro pode então ativar instintos primitivos de sedução e excitação. Essa resposta pode levar ao aumento da libido e a um desejo maior por encontros íntimos." },
+            ].map((s) => (
+              <div key={s.num} className="flex items-start gap-4">
+                <div className="flex-shrink-0 w-10 h-10 rounded-full border-2 border-red-200 bg-red-50 flex items-center justify-center text-lg">
+                  {s.icon}
+                </div>
+                <div>
+                  <p className="font-extrabold text-red-600 text-sm mb-1">{s.num}. {s.title}</p>
+                  <p className="text-gray-600 text-sm leading-relaxed">{s.text}</p>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* TUDO QUE VOCÊ PRECISA SABER */}
-      <section className="bg-white py-8 px-4">
-        <div className="max-w-lg mx-auto">
-          <h2 className="text-xl font-extrabold text-gray-900 mb-6">Tudo que você precisa saber:</h2>
+      {/* ── LOCAL VIDEO ── */}
+      <section className="bg-white py-6 px-4">
+        <div className="max-w-md mx-auto flex justify-center">
+          <div className="w-full" style={{ maxWidth: 340 }}>
+            <LocalVideoPlayer src="/video-sedução.mp4" className="w-full rounded-2xl shadow-lg" />
+          </div>
+        </div>
+      </section>
+
+      {/* ── DARK CTA ── */}
+      <section className="bg-white px-4 pb-6">
+        <div className="max-w-md mx-auto">
+          <DarkCTA label="COMPRE HOJE COM DESCONTO DE 50%" />
+        </div>
+      </section>
+
+      {/* ── PUROPHEROMONIO ── */}
+      <section className="bg-white py-6 px-4 border-t border-gray-100">
+        <div className="max-w-md mx-auto">
+          {[
+            { icon: "📦", color: "#0d9488", title: "PERFUME COM INFUSÃO DE PuroPheromonio™", sub: "O mais poderoso perfume que você vai ter!" },
+            { icon: "💲", color: "#0d9488", title: "MAIS ACESSÍVEL DO QUE AS GRANDES MARCAS", sub: "Evite gastar muito por um perfume que não te entrega NADA!" },
+          ].map((item) => (
+            <div key={item.title} className="flex items-start gap-3 mb-5">
+              <div className="flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center text-xl"
+                style={{ background: "#f0fdfa", border: "2px solid #0d9488" }}>
+                {item.icon}
+              </div>
+              <div>
+                <p className="font-extrabold text-gray-900 text-sm leading-snug">{item.title}</p>
+                <p className="text-gray-500 text-sm mt-0.5">{item.sub}</p>
+              </div>
+            </div>
+          ))}
+
+          <div className="flex flex-col gap-3 mt-2">
+            {["Aprovado e testado pela ANVISA", "Livre de Parabenos", "Fórmula Patenteada"].map((item) => (
+              <RedCheck key={item} text={item} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── TUDO QUE PRECISA SABER ── */}
+      <section className="bg-white py-6 px-4">
+        <div className="max-w-md mx-auto">
+          <h2 className="text-base font-extrabold text-gray-900 mb-5">Tudo que você precisa saber:</h2>
           <div className="flex flex-col gap-6">
             {[
-              {
-                icon: "🧬",
-                title: "O que são feromônios?",
-                text: "Feromônios humanos são substâncias químicas que enviam sinais olfativos subconscientes para o sexo oposto e podem evocar reações emocionais profundas e instintivas.",
-              },
-              {
-                icon: "🔬",
-                title: "Como os feromônios funcionam?",
-                text: "Os sinais são detectados por meio de um órgão 3 polegadas dentro do nariz chamado Órgão Vemeronasal (VNO). Quando o VNO detecta os feromônios, ele envia um sinal de resposta para a região límbica do cérebro, que controla nossas emoções e instintos profundamente arraigados, incluindo atração e desejo.",
-              },
-              {
-                icon: "💡",
-                title: "O que os feromônios fazem?",
-                text: "Quando esses sentimentos emocionais profundos sobrecarregam, seu cérebro libera fenetilamina, que ativa a produção de dopamina. O resultado pode ser bem poderoso — pessoas que produzem maiores quantidades de feromônios geralmente têm mais sucesso em atrair o sexo oposto.",
-              },
+              { title: "O que são feromônios?", text: "Feromônios humanos são substâncias químicas que enviam sinais olfativos subconscientes para o sexo oposto e podem evocar reações emocionais profundas e instintivas." },
+              { title: "Como os feromônios funcionam?", text: "Os sinais são detectados por meio de um órgão 3 polegadas dentro do nariz chamado Órgão Vemeronasal (VNO). Quando o VNO detecta os feromônios, ele envia um sinal de resposta para a região límbica do cérebro, que controla nossas emoções e instintos profundamente arraigados, incluindo atração e desejo." },
+              { title: "O que os feromônios fazem?", text: "Quando esses sentimentos emocionais profundos o sobrecarregam, seu cérebro libera uma substância química chamada fenetilamina, que por sua vez ativa a produção de dopamina. O resultado pode ser bem poderoso e pessoas que produzem maiores quantidades de feromônios humanos geralmente têm mais sucesso em atrair o sexo oposto." },
             ].map((item) => (
-              <div key={item.title} className="flex items-start gap-4">
-                <div className="text-3xl flex-shrink-0">{item.icon}</div>
+              <div key={item.title} className="flex items-start gap-3">
+                <div className="flex-shrink-0 mt-0.5">
+                  <svg width="32" height="32" viewBox="0 0 100 100" fill="none">
+                    <circle cx="50" cy="50" r="48" stroke="#d1d5db" strokeWidth="4" fill="none"/>
+                    <text x="50" y="56" textAnchor="middle" fontSize="26" fill="#9ca3af">⚗</text>
+                  </svg>
+                </div>
                 <div>
-                  <h3 className="font-extrabold text-gray-900 text-base mb-1">{item.title}</h3>
+                  <p className="font-extrabold text-gray-900 text-sm mb-1">{item.title}</p>
                   <p className="text-gray-600 text-sm leading-relaxed">{item.text}</p>
                 </div>
               </div>
@@ -351,113 +289,130 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="bg-gray-50 py-6 px-4">
-        <div className="max-w-lg mx-auto">
-          <CTAButton label="COMPRAR COM 50% DE DESCONTO" />
+      {/* ── RED CTA ── */}
+      <section className="bg-white px-4 pb-6">
+        <div className="max-w-md mx-auto">
+          <RedCTA label="COMPRAR COM 50% DE DESCONTO" />
         </div>
       </section>
 
-      {/* A MELHOR ESCOLHA */}
-      <section className="bg-white py-8 px-4 border-t border-gray-100">
-        <div className="max-w-lg mx-auto">
-          <SectionTitle>
+      {/* ── PRICING CARDS ── */}
+      <section className="bg-gray-50 py-6 px-4 border-t border-gray-100">
+        <div className="max-w-md mx-auto flex flex-col gap-3">
+          {/* 1 Frasco */}
+          <div className="bg-white rounded-2xl border border-gray-200 p-4 shadow-sm">
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-gray-500 text-sm font-semibold">1 FRASCO</span>
+              <span className="text-2xl font-extrabold text-gray-900">R$ 105,90</span>
+            </div>
+            <GreenCTA label="QUERO APROVEITAR 1 UNIDADE" />
+          </div>
+
+          {/* 2 Frascos - MAIS VENDIDO */}
+          <div className="bg-white rounded-2xl border-2 border-red-500 p-4 shadow-md relative">
+            <div className="absolute -top-3 right-4 bg-red-600 text-white text-xs font-extrabold px-3 py-1 rounded-full tracking-wide">
+              MAIS VENDIDO
+            </div>
+            <div className="flex items-center justify-between mb-1">
+              <span className="text-red-600 text-sm font-extrabold">2 FRASCOS</span>
+              <span className="text-2xl font-extrabold text-gray-900">R$ 149,90</span>
+            </div>
+            <p className="text-right text-gray-400 text-xs line-through mb-3">R$ 211,80</p>
+            <GreenCTA label="QUERO APROVEITAR 2 UNIDADES" />
+          </div>
+
+          {/* 3 Frascos */}
+          <div className="bg-white rounded-2xl border border-gray-200 p-4 shadow-sm">
+            <div className="flex items-center justify-between mb-1">
+              <span className="text-gray-500 text-sm font-semibold">3 FRASCOS</span>
+              <span className="text-2xl font-extrabold text-gray-900">R$ 199,90</span>
+            </div>
+            <p className="text-right text-gray-400 text-xs line-through mb-3">R$ 317,70</p>
+            <GreenCTA label="QUERO APROVEITAR 3 UNIDADES" />
+          </div>
+        </div>
+      </section>
+
+      {/* ── A MELHOR ESCOLHA ── */}
+      <section className="bg-white py-8 px-4">
+        <div className="max-w-md mx-auto">
+          <h2 className="text-xl font-extrabold text-center text-gray-900 mb-1 leading-tight">
             A MELHOR ESCOLHA PARA SUA NOVA VIDA COMO HOMEM
-          </SectionTitle>
-          <p className="text-center text-gray-600 text-sm mb-6">
+          </h2>
+          <p className="text-center text-gray-500 text-sm mb-5">
             Veja porque mais de 5 mil clientes confiam no Coreon Intense
           </p>
-          <div className="flex justify-center mb-6">
-            <div style={{ width: "min(300px, 82vw)" }}>
+          <div className="flex justify-center mb-5">
+            <div className="w-full" style={{ maxWidth: 340 }}>
               <AutoVideoPlayer youtubeId="Hs09wuPBLa8" muted={false} title="A melhor escolha" />
             </div>
           </div>
 
-          {/* Woman testimonial */}
-          <div className="bg-gray-50 rounded-2xl p-5 border border-gray-100 mt-4">
-            <StarRating />
-            <div className="mt-3 space-y-2">
-              <p className="text-gray-900 font-bold text-base">"Nossa, que delícia"</p>
-              <p className="text-gray-700 text-sm italic leading-relaxed">
-                "Se eu estivesse em um barzinho e alguém chegasse em mim com esse perfume, eu levaria ele pra casa"
-              </p>
-            </div>
-            <p className="text-gray-500 text-xs mt-3 font-semibold">Marcela L. | 26 anos</p>
+          {/* Testimonial */}
+          <div className="bg-gray-50 rounded-2xl p-5 border border-gray-100">
+            <Stars />
+            <p className="font-extrabold text-gray-900 text-base mt-3 mb-1">"Nossa, que delícia"</p>
+            <p className="text-gray-600 text-sm italic leading-relaxed mb-3">
+              "Se eu estivesse em um barzinho e alguém chegasse em mim com esse perfume, eu levaria ele pra casa"
+            </p>
+            <p className="text-gray-400 text-xs font-semibold">Marcela L. | 26 anos</p>
           </div>
         </div>
       </section>
 
-      {/* BENEFÍCIOS */}
-      <section className="bg-gray-50 py-8 px-4">
-        <div className="max-w-lg mx-auto">
-          <h2 className="text-xl font-extrabold text-center text-gray-900 mb-6 uppercase leading-tight">
+      {/* ── BENEFÍCIOS ── */}
+      <section className="bg-white py-6 px-4">
+        <div className="max-w-md mx-auto">
+          <h2 className="text-xl font-extrabold text-center text-gray-900 mb-6 uppercase">
             Veja os benefícios do Coreon Intense:
           </h2>
           <div className="flex flex-col gap-4">
-            <CheckItem red text="3 borrifadas do Coreon Intense é mais do que suficiente para você se tornar marcante, sensual e deixar qualquer mulher rastejando aos seus pés;" />
-            <CheckItem red text="Ideal para quem deseja reacender o fogo de qualquer relação sem precisar dizer uma palavra" />
-            <CheckItem red text="Potencializa o estímulo sexual feminino de forma incontrolável (Lei Nº11.106/05: Não aconselhamos o uso na intenção de seduzir mulheres comprometidas);" />
-            <CheckItem red text="Possui um fixador 2x mais potente do que os perfumes tradicionais, fixando o efeito na pele em até 12 horas após a borrifada" />
-            <CheckItem red text="Ideal para aumentar a líbido nas situações em que sua companheira está com baixa vontade por qualquer motivo" />
-            <CheckItem red text="Você se torna o centro das atenções femininas e garante um gatilho de desejo para qualquer mulher que sentir o seu cheiro" />
+            <RedCheck text="3 borrifadas do Coreon Intense é mais do que suficiente para você se tornar marcante, sensual e deixar qualquer mulher rastejando aos seus pés;" />
+            <RedCheck text="Ideal para quem deseja reacender o fogo de qualquer relação sem precisar dizer uma palavra" />
+            <RedCheck text="Potencializa o estímulo sexual feminino de forma incontrolável (Lei Nº11.106/05: Não aconselhamos o uso na intenção de seduzir mulheres comprometidas);" />
+            <RedCheck text="Possui um fixador 2x mais potente do que os perfumes tradicionais, fixando o efeito na pele em até 12 horas após a borrifada" />
+            <RedCheck text="Ideal para aumentar a líbido nas situações em que sua companheira está com baixa vontade por qualquer motivo" />
+            <RedCheck text="Você se torna o centro das atenções femininas e garante um gatilho de desejo para qualquer mulher que sentir o seu cheiro" />
           </div>
         </div>
       </section>
 
-      {/* PRODUCT IMAGE 2 + BIG CTA */}
-      <section id="comprar" className="bg-white py-8 px-4">
-        <div className="max-w-lg mx-auto text-center">
-          <img
-            src="/product-bottle.png"
-            alt="Coreon Mil Intense"
-            className="w-full max-w-xs mx-auto block rounded-2xl shadow-lg mb-6"
-          />
-
-          <div className="bg-red-50 border border-red-100 rounded-2xl p-6">
-            <p className="text-red-600 font-extrabold text-2xl mb-1">GANHE 50% DE DESCONTO</p>
-            <p className="text-gray-800 font-bold text-lg mb-2">POR TEMPO LIMITADO!</p>
-            <p className="text-gray-600 text-sm mb-5">
-              Esta oferta por tempo limitado está com alta demanda e o estoque continua esgotando.
-            </p>
-            <CTAButton label="COMPRAR COM 50% DE DESCONTO" />
-            <p className="mt-3 text-xs font-bold text-red-500 tracking-wide">⏳ OFERTA TERMINANDO EM BREVE</p>
-          </div>
+      {/* ── PRODUCT + DISCOUNT SECTION ── */}
+      <section className="bg-white py-4 px-4">
+        <div className="max-w-md mx-auto">
+          <img src="/product-bottle.png" alt="Coreon Mil Intense"
+            className="w-full rounded-2xl shadow-xl mb-5" />
+          <p className="text-center font-extrabold text-lg text-gray-900 mb-1">
+            GANHE <span className="text-red-600">50% DE DESCONTO</span>
+          </p>
+          <p className="text-center font-extrabold text-gray-800 text-base mb-2">POR TEMPO LIMITADO!</p>
+          <p className="text-center text-gray-500 text-sm mb-5">
+            Esta oferta por tempo limitado está com alta demanda e o estoque continua esgotando.
+          </p>
+          <RedCTA label="COMPRAR COM 50% DE DESCONTO" />
+          <p className="text-center text-gray-400 text-xs mt-3 font-semibold tracking-wide">OFERTA TERMINANDO EM BREVE</p>
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="bg-gray-50 py-8 px-4 border-t border-gray-100">
-        <div className="max-w-lg mx-auto">
-          <SectionTitle>DÚVIDAS FREQUENTES</SectionTitle>
+      {/* ── FAQ DARK ── */}
+      <section className="py-8 px-4" style={{ background: "#0f172a" }}>
+        <div className="max-w-md mx-auto">
+          <h2 className="text-xl font-extrabold text-center text-white mb-6">DÚVIDAS FREQUENTES</h2>
           <div>
-            {faqData.map((item) => (
+            {faqItems.map((item) => (
               <FaqItem key={item.q} q={item.q} a={item.a} />
             ))}
           </div>
         </div>
       </section>
 
-      {/* FINAL CTA */}
-      <section className="bg-white py-8 px-4">
-        <div className="max-w-lg mx-auto">
-          <CTAButton label="COMPRAR COM 50% DE DESCONTO" />
-          <div className="flex justify-center gap-6 mt-4">
-            <TrustBadge icon="🛡️" text="30 Dias de Garantia" />
-            <TrustBadge icon="🚚" text="Frete Grátis Brasil" />
-            <TrustBadge icon="🔬" text="ANVISA" />
-          </div>
-        </div>
-      </section>
-
-      {/* FOOTER */}
-      <footer className="bg-gray-900 text-gray-400 text-xs text-center py-6 px-4">
-        <p className="font-semibold text-gray-300 mb-1">© 2026 Coreon Intense™ — Todos os direitos reservados.</p>
-        <p className="mb-1">CNPJ: em processo de registro | contato@coreonintense.com.br</p>
-        <p>Resultados podem variar de pessoa para pessoa. Produto para uso adulto.</p>
-        <p className="mt-1">Este site não é afiliado ao Facebook, Instagram ou Google.</p>
+      {/* ── FOOTER ── */}
+      <footer className="py-6 px-4 text-center" style={{ background: "#0f172a" }}>
+        <p className="text-gray-400 text-xs mb-1 font-semibold">© 2026 Coreon Intense — Todos os direitos reservados.</p>
+        <p className="text-gray-500 text-xs">Este site não é afiliado ao Facebook ou Google Inc. Os resultados podem variar.</p>
       </footer>
 
-      {/* WHATSAPP FLOATING BUTTON */}
+      {/* ── WHATSAPP ── */}
       <WhatsAppButton />
     </div>
   );
