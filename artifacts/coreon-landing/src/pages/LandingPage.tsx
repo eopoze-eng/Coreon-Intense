@@ -194,7 +194,7 @@ export default function LandingPage() {
           <h2 className="text-lg font-extrabold text-gray-900 mb-4">SEDUÇÃO EM 3 ETAPAS</h2>
           <div className="flex justify-center">
             <div className="w-full" style={{ maxWidth: 340 }}>
-              <AutoVideoPlayer youtubeId="dWsU_7iYNUg" muted={false} title="Sedução em 3 etapas" />
+              <LocalVideoPlayer src="/video-sedução.mp4" className="w-full rounded-2xl shadow-lg" />
             </div>
           </div>
 
@@ -215,15 +215,6 @@ export default function LandingPage() {
                 </div>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── LOCAL VIDEO ── */}
-      <section className="bg-white py-6 px-4">
-        <div className="max-w-md mx-auto flex justify-center">
-          <div className="w-full" style={{ maxWidth: 340 }}>
-            <LocalVideoPlayer src="/video-sedução.mp4" className="w-full rounded-2xl shadow-lg" />
           </div>
         </div>
       </section>
