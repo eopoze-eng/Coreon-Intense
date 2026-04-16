@@ -337,83 +337,68 @@ export default function LandingPage() {
 
       {/* ── PRICING CARDS ── */}
       <section className="bg-gray-50 py-6 px-4 border-t border-gray-100">
-        <div className="max-w-md mx-auto">
-
-        {/* Product photo gallery */}
-        <div
-          className="flex gap-2 overflow-x-auto pb-3 mb-5"
-          style={{ scrollSnapType: "x mandatory", scrollbarWidth: "none", WebkitOverflowScrolling: "touch" } as React.CSSProperties}
-        >
-          {[
-            "/prod-1.png",
-            "/prod-2.png",
-            "/prod-4.png",
-            "/prod-5.png",
-            "/prod-6.png",
-            "/prod-7.png",
-            "/prod-8.png",
-            "/prod-3.png",
-          ].map((src, i) => (
-            <div key={i} className="flex-shrink-0 rounded-xl overflow-hidden shadow-md" style={{ width: 140, height: 180, scrollSnapAlign: "start" }}>
-              <img src={src} alt={`Coreon Mil Intense ${i + 1}`} className="w-full h-full object-cover" />
-            </div>
-          ))}
-        </div>
-
-        </div>
-        <div className="max-w-md mx-auto flex flex-col gap-3">
+        <div className="max-w-md mx-auto flex flex-col gap-4">
 
           {/* 1 Frasco */}
-          <div className="bg-white rounded-2xl border border-gray-200 p-4 shadow-sm">
-            <div className="flex items-start justify-between mb-1">
-              <div>
-                <span className="text-gray-500 text-sm font-semibold block">1 FRASCO</span>
-                <span className="text-gray-400 text-xs">Frete: Grátis</span>
+          <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+            <img src="/prod-1.png" alt="1 Frasco Coreon Mil Intense" className="w-full object-cover" style={{ height: 200 }} />
+            <div className="p-4">
+              <div className="flex items-start justify-between mb-1">
+                <div>
+                  <span className="text-gray-500 text-sm font-semibold block">1 FRASCO</span>
+                  <span className="text-gray-400 text-xs">Frete: Grátis</span>
+                </div>
+                <div className="text-right">
+                  <span className="text-2xl font-extrabold text-gray-900">R$ 147,00</span>
+                  <p className="text-gray-400 text-xs">12x no cartão</p>
+                </div>
               </div>
-              <div className="text-right">
-                <span className="text-2xl font-extrabold text-gray-900">R$ 147,00</span>
-                <p className="text-gray-400 text-xs">12x no cartão</p>
+              <div className="mt-3">
+                <GreenCTA label="QUERO APROVEITAR 1 UNIDADE" href={LINK_1} />
               </div>
-            </div>
-            <div className="mt-3">
-              <GreenCTA label="QUERO APROVEITAR 1 UNIDADE" href={LINK_1} />
             </div>
           </div>
 
           {/* 2 Frascos - MAIS VENDIDO */}
-          <div className="bg-white rounded-2xl border-2 border-red-500 p-4 shadow-md relative">
-            <div className="absolute -top-3 right-4 bg-red-600 text-white text-xs font-extrabold px-3 py-1 rounded-full tracking-wide">
+          <div className="bg-white rounded-2xl border-2 border-red-500 shadow-md overflow-hidden relative">
+            <div className="absolute top-3 right-3 z-10 bg-red-600 text-white text-xs font-extrabold px-3 py-1 rounded-full tracking-wide shadow">
               MAIS VENDIDO
             </div>
-            <div className="flex items-start justify-between mb-1">
-              <div>
-                <span className="text-red-600 text-sm font-extrabold block">2 FRASCOS</span>
-                <span className="text-gray-400 text-xs">Frete: Grátis</span>
+            <img src="/prod-4.png" alt="2 Frascos Coreon Mil Intense" className="w-full object-cover" style={{ height: 200 }} />
+            <div className="p-4">
+              <div className="flex items-start justify-between mb-1">
+                <div>
+                  <span className="text-red-600 text-sm font-extrabold block">2 FRASCOS</span>
+                  <span className="text-gray-400 text-xs">Frete: Grátis</span>
+                </div>
+                <div className="text-right">
+                  <span className="text-2xl font-extrabold text-gray-900">R$ 237,00</span>
+                  <p className="text-gray-400 text-xs">12x no cartão</p>
+                </div>
               </div>
-              <div className="text-right">
-                <span className="text-2xl font-extrabold text-gray-900">R$ 237,00</span>
-                <p className="text-gray-400 text-xs">12x no cartão</p>
+              <div className="mt-3">
+                <GreenCTA label="QUERO APROVEITAR 2 UNIDADES" href={LINK_2} />
               </div>
-            </div>
-            <div className="mt-3">
-              <GreenCTA label="QUERO APROVEITAR 2 UNIDADES" href={LINK_2} />
             </div>
           </div>
 
           {/* 3 Frascos */}
-          <div className="bg-white rounded-2xl border border-gray-200 p-4 shadow-sm">
-            <div className="flex items-start justify-between mb-1">
-              <div>
-                <span className="text-gray-500 text-sm font-semibold block">3 FRASCOS</span>
-                <span className="text-gray-400 text-xs">Frete: Grátis</span>
+          <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+            <img src="/prod-3.png" alt="3 Frascos Coreon Mil Intense" className="w-full object-cover" style={{ height: 200 }} />
+            <div className="p-4">
+              <div className="flex items-start justify-between mb-1">
+                <div>
+                  <span className="text-gray-500 text-sm font-semibold block">3 FRASCOS</span>
+                  <span className="text-gray-400 text-xs">Frete: Grátis</span>
+                </div>
+                <div className="text-right">
+                  <span className="text-2xl font-extrabold text-gray-900">R$ 327,00</span>
+                  <p className="text-gray-400 text-xs">12x no cartão</p>
+                </div>
               </div>
-              <div className="text-right">
-                <span className="text-2xl font-extrabold text-gray-900">R$ 327,00</span>
-                <p className="text-gray-400 text-xs">12x no cartão</p>
+              <div className="mt-3">
+                <GreenCTA label="QUERO APROVEITAR 3 UNIDADES" href={LINK_3} />
               </div>
-            </div>
-            <div className="mt-3">
-              <GreenCTA label="QUERO APROVEITAR 3 UNIDADES" href={LINK_3} />
             </div>
           </div>
         </div>
@@ -476,6 +461,59 @@ export default function LandingPage() {
           </p>
           <RedCTA label="COMPRAR COM 50% DE DESCONTO" href={LINK_1} />
           <p className="text-center text-gray-400 text-xs mt-3 font-semibold tracking-wide">OFERTA TERMINANDO EM BREVE</p>
+        </div>
+      </section>
+
+      {/* ── REVIEWS ── */}
+      <section className="bg-white py-8 px-4 border-t border-gray-100">
+        <div className="max-w-md mx-auto">
+          <div className="flex items-center justify-between mb-2">
+            <h2 className="text-xl font-extrabold text-gray-900">Avaliações</h2>
+            <span className="text-xs text-gray-400 font-semibold">+20.231 avaliações</span>
+          </div>
+          <div className="flex items-center gap-1 mb-6">
+            {[1,2,3,4,5].map(i => (
+              <svg key={i} width="18" height="18" viewBox="0 0 24 24" fill="#f59e0b">
+                <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" />
+              </svg>
+            ))}
+            <span className="text-sm font-bold text-gray-700 ml-1">5.0</span>
+          </div>
+          <div className="flex flex-col gap-4">
+            {[
+              { avatar: "/avatar-jose.png", name: "José Cláudio", age: "63 anos", quote: "\"Minha esposa perguntou o que eu tinha passado e a noite foi intensa\"" },
+              { avatar: "/avatar-edimilson.png", name: "Edimilson C.", age: "46 anos", quote: "\"Usei esse perfume ontem e duas mulheres me pararam na rua\"" },
+              { avatar: "/avatar-juliana.png", name: "Juliana R.", age: "26 anos", quote: "\"Funciona como mágica. É impossível não notar a presença dele na sala!\"" },
+              { avatar: null, name: "Ricardo M.", age: "38 anos", quote: "\"Comprei com ceticismo, mas depois de usar pela primeira vez minha namorada ficou grudada em mim a noite toda. Vale cada centavo!\"" },
+              { avatar: null, name: "Fernanda S.", age: "31 anos", quote: "\"Comprei de presente pro meu marido e o resultado foi surpreendente. Ele cheira muito bem e algo mudou na forma como as pessoas se aproximam dele.\"" },
+            ].map((r) => (
+              <div key={r.name} className="bg-gray-50 rounded-2xl p-4 border border-gray-100">
+                <div className="flex items-center gap-3 mb-3">
+                  {r.avatar ? (
+                    <img src={r.avatar} alt={r.name} className="w-11 h-11 rounded-full object-cover flex-shrink-0" />
+                  ) : (
+                    <div className="w-11 h-11 rounded-full bg-gray-200 flex items-center justify-center flex-shrink-0">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="#9ca3af">
+                        <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+                      </svg>
+                    </div>
+                  )}
+                  <div>
+                    <p className="font-bold text-gray-900 text-sm">{r.name}</p>
+                    <p className="text-gray-400 text-xs">{r.age}</p>
+                  </div>
+                  <div className="ml-auto flex gap-0.5">
+                    {[1,2,3,4,5].map(i => (
+                      <svg key={i} width="13" height="13" viewBox="0 0 24 24" fill="#f59e0b">
+                        <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" />
+                      </svg>
+                    ))}
+                  </div>
+                </div>
+                <p className="text-gray-700 text-sm italic leading-relaxed">{r.quote}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
