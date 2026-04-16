@@ -58,7 +58,7 @@ function RedCheck({ text }: { text: string }) {
           <polyline points="20 6 9 17 4 12" />
         </svg>
       </span>
-      <span className="text-gray-700 text-sm leading-relaxed">{text}</span>
+      <span className="text-[16px] border-t-[#0f1729] border-r-[#0f1729] border-b-[#0f1729] border-l-[#0f1729] text-[#0f1729] mt-[1px] mb-[1px]">{text}</span>
     </div>
   );
 }
