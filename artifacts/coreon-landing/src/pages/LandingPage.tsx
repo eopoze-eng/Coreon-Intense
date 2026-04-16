@@ -337,6 +337,30 @@ export default function LandingPage() {
 
       {/* ── PRICING CARDS ── */}
       <section className="bg-gray-50 py-6 px-4 border-t border-gray-100">
+        <div className="max-w-md mx-auto">
+
+        {/* Product photo gallery */}
+        <div
+          className="flex gap-2 overflow-x-auto pb-3 mb-5"
+          style={{ scrollSnapType: "x mandatory", scrollbarWidth: "none", WebkitOverflowScrolling: "touch" } as React.CSSProperties}
+        >
+          {[
+            "/prod-1.png",
+            "/prod-2.png",
+            "/prod-4.png",
+            "/prod-5.png",
+            "/prod-6.png",
+            "/prod-7.png",
+            "/prod-8.png",
+            "/prod-3.png",
+          ].map((src, i) => (
+            <div key={i} className="flex-shrink-0 rounded-xl overflow-hidden shadow-md" style={{ width: 140, height: 180, scrollSnapAlign: "start" }}>
+              <img src={src} alt={`Coreon Mil Intense ${i + 1}`} className="w-full h-full object-cover" />
+            </div>
+          ))}
+        </div>
+
+        </div>
         <div className="max-w-md mx-auto flex flex-col gap-3">
 
           {/* 1 Frasco */}
