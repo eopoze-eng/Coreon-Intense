@@ -8,41 +8,40 @@ interface AutoVideoPlayerProps {
 
 export default function AutoVideoPlayer({ youtubeId, muted = false, title }: AutoVideoPlayerProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [started, setStarted] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
+  const [hasStarted, setHasStarted] = useState(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && !started) {
-          const timer = setTimeout(() => setStarted(true), 300);
-          return () => clearTimeout(timer);
+        setIsVisible(entry.isIntersecting);
+        if (entry.isIntersecting && !hasStarted) {
+          setHasStarted(true);
         }
       },
-      { threshold: 0.5 }
+      { threshold: 0.4 }
     );
     if (containerRef.current) observer.observe(containerRef.current);
     return () => observer.disconnect();
-  }, [started]);
+  }, [hasStarted]);
 
   const mutedParam = muted ? 1 : 0;
   const thumbnailUrl = `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`;
-
-  const src = started
-    ? `https://www.youtube.com/embed/${youtubeId}?autoplay=1&mute=${mutedParam}&playsinline=1&rel=0&controls=1&modestbranding=1&loop=1&playlist=${youtubeId}`
-    : undefined;
+  const activeSrc = `https://www.youtube.com/embed/${youtubeId}?autoplay=1&mute=${mutedParam}&playsinline=1&rel=0&controls=1&modestbranding=1&loop=1&playlist=${youtubeId}`;
+  const pausedSrc = `https://www.youtube.com/embed/${youtubeId}?autoplay=0&mute=${mutedParam}&playsinline=1&rel=0&controls=0&modestbranding=1`;
 
   return (
     <div ref={containerRef} className="relative w-full rounded-xl overflow-hidden" style={{ aspectRatio: "9/16" }}>
-      {!started ? (
+      {!hasStarted ? (
         <div
           className="relative w-full h-full cursor-pointer bg-black"
-          onClick={() => setStarted(true)}
+          onClick={() => setHasStarted(true)}
         >
           <img
             src={thumbnailUrl}
             alt={title || "Video"}
             className="w-full h-full object-cover"
-            style={{ filter: "brightness(0.7)" }}
+            style={{ filter: "brightness(0.65)" }}
           />
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="w-16 h-16 bg-white bg-opacity-90 rounded-full flex items-center justify-center shadow-xl">
@@ -54,9 +53,9 @@ export default function AutoVideoPlayer({ youtubeId, muted = false, title }: Aut
         </div>
       ) : (
         <iframe
-          src={src}
+          src={isVisible ? activeSrc : pausedSrc}
           className="w-full h-full"
-          style={{ border: "none", aspectRatio: "9/16" }}
+          style={{ border: "none" }}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
           title={title || "Video"}
