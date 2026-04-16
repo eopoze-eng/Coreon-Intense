@@ -101,10 +101,8 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen bg-white" style={{ fontFamily: "'Inter','Segoe UI',sans-serif" }}>
-
       {/* ── COUNTDOWN ── */}
       <CountdownTimer />
-
       {/* ── DELIVERY CARDS ── */}
       <div className="bg-gray-50 px-4 py-4">
         <div className="max-w-md mx-auto grid grid-cols-2 gap-3">
@@ -120,7 +118,6 @@ export default function LandingPage() {
           ))}
         </div>
       </div>
-
       {/* ── HERO ── */}
       <section className="bg-white px-4 pt-5 pb-0 max-w-md mx-auto">
         <div className="flex items-center gap-2 mb-3">
@@ -132,13 +129,11 @@ export default function LandingPage() {
           <em className="not-italic">"Você fica irresistível"</em>
         </h1>
       </section>
-
       {/* ── PRODUCT IMAGE ── */}
       <div className="max-w-md mx-auto px-4 pb-0">
         <img src="/product-bottle.png" alt="Coreon Mil Intense"
           className="w-full rounded-2xl shadow-xl" style={{ display: "block" }} />
       </div>
-
       {/* ── AROMA BADGE + BENEFITS + CTA ── */}
       <section className="bg-white px-4 pt-4 pb-6 max-w-md mx-auto">
         <div className="bg-red-600 text-white font-bold text-center py-2 px-4 rounded-lg mb-4 text-sm tracking-wide">
@@ -166,11 +161,10 @@ export default function LandingPage() {
           ))}
         </div>
       </section>
-
       {/* ── VISTO EM ── */}
       <section className="bg-white py-6 px-4 border-t border-b border-gray-100">
         <div className="max-w-md mx-auto">
-          <p className="text-center text-gray-500 text-xs font-bold tracking-widest uppercase mb-4">VISTO EM:</p>
+          <p className="text-center text-gray-500 font-bold tracking-widest uppercase mb-4 text-[17px]">VISTO EM:</p>
           <div className="grid grid-cols-2 gap-4 items-center justify-items-center">
             <img src="/logo-terra.png" alt="Terra" className="h-7 object-contain" />
             <img src="/logo-folha.png" alt="Folha de S.Paulo" className="h-7 object-contain" />
@@ -179,7 +173,6 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
-
       {/* ── COMO FUNCIONAM ── */}
       <section className="bg-white py-8 px-4">
         <div className="max-w-md mx-auto">
@@ -187,7 +180,6 @@ export default function LandingPage() {
           <VideoCarousel videos={carouselVideos} />
         </div>
       </section>
-
       {/* ── SEDUÇÃO EM 3 ETAPAS VIDEO ── */}
       <section className="bg-gray-50 py-6 px-4">
         <div className="max-w-md mx-auto">
@@ -218,14 +210,12 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
-
       {/* ── DARK CTA ── */}
       <section className="bg-white px-4 pb-6">
         <div className="max-w-md mx-auto">
           <DarkCTA label="COMPRE HOJE COM DESCONTO DE 50%" />
         </div>
       </section>
-
       {/* ── PUROPHEROMONIO ── */}
       <section className="bg-white py-6 px-4 border-t border-gray-100">
         <div className="max-w-md mx-auto">
@@ -252,7 +242,6 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
-
       {/* ── TUDO QUE PRECISA SABER ── */}
       <section className="bg-white py-6 px-4">
         <div className="max-w-md mx-auto">
@@ -279,14 +268,12 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
-
       {/* ── RED CTA ── */}
       <section className="bg-white px-4 pb-6">
         <div className="max-w-md mx-auto">
           <RedCTA label="COMPRAR COM 50% DE DESCONTO" />
         </div>
       </section>
-
       {/* ── PRICING CARDS ── */}
       <section className="bg-gray-50 py-6 px-4 border-t border-gray-100">
         <div className="max-w-md mx-auto flex flex-col gap-3">
@@ -323,7 +310,6 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
-
       {/* ── A MELHOR ESCOLHA ── */}
       <section className="bg-white py-8 px-4">
         <div className="max-w-md mx-auto">
@@ -350,7 +336,6 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
-
       {/* ── BENEFÍCIOS ── */}
       <section className="bg-white py-6 px-4">
         <div className="max-w-md mx-auto">
@@ -367,7 +352,6 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
-
       {/* ── PRODUCT + DISCOUNT SECTION ── */}
       <section className="bg-white py-4 px-4">
         <div className="max-w-md mx-auto">
@@ -384,7 +368,6 @@ export default function LandingPage() {
           <p className="text-center text-gray-400 text-xs mt-3 font-semibold tracking-wide">OFERTA TERMINANDO EM BREVE</p>
         </div>
       </section>
-
       {/* ── FAQ DARK ── */}
       <section className="py-8 px-4" style={{ background: "#0f172a" }}>
         <div className="max-w-md mx-auto">
@@ -396,13 +379,11 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
-
       {/* ── FOOTER ── */}
       <footer className="py-6 px-4 text-center" style={{ background: "#0f172a" }}>
         <p className="text-gray-400 text-xs mb-1 font-semibold">© 2026 Coreon Intense — Todos os direitos reservados.</p>
         <p className="text-gray-500 text-xs">Este site não é afiliado ao Facebook ou Google Inc. Os resultados podem variar.</p>
       </footer>
-
       {/* ── WHATSAPP ── */}
       <WhatsAppButton />
     </div>
